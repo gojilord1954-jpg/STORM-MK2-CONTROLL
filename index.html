@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S.T.O.R.M. Control</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="top-header">
+    <div class="brand">
+        <div class="brand-text">
+            <h1>S.T.O.R.M.</h1>
+            <p>MK2 WEATHER MONITORING SYSTEM</p>
+        </div>
+        <div class="canada-flag"><svg class="canada-flag" viewBox="0 0 60 40"
+     xmlns="http://www.w3.org/2000/svg">
+    <rect width="60" height="40" fill="white"/>
+    <rect width="15" height="40" fill="#d80621"/>
+    <rect x="45" width="15" height="40" fill="#d80621"/>
+    <path fill="#d80621"
+      d="M30 6 L33 14 L38 12 L36 19 L42 21 L35 25
+         L37 31 L30 28 L23 31 L25 25 L18 21 L24 19
+         L22 12 L27 14 Z"/>
+</svg></div>
+    </div>
+
+    <div class="connection-status">
+        <span class="status-light"></span>
+        <span id="connectionText">SIMULATION MODE</span>
+    </div>
+</header>
+
+<nav class="navigation">
+    <button class="nav-button active" data-page="dashboard">DASHBOARD</button>
+    <button class="nav-button" data-page="telemetry">TELEMETRY</button>
+    <button class="nav-button" data-page="logging">DATA & LOGGING</button>
+    <button class="nav-button" data-page="health">PROBE HEALTH</button>
+    <button class="nav-button" data-page="gps">GPS</button>
+</nav>
+
+<main class="main-content">
+
+    <!-- DASHBOARD -->
+    <section class="page active" id="dashboard">
+
+        <div class="page-heading">
+            <h2>MAIN DASHBOARD</h2>
+            <p>PROBE OVERVIEW AND LIVE CONDITIONS</p>
+        </div>
+
+        <div class="data-grid">
+            <div class="panel">
+                <h3>CURRENT PRESSURE</h3>
+                <div class="big-value"><span id="pressure">---</span> <small>hPa</small></div>
+            </div>
+
+            <div class="panel">
+                <h3>LOWEST PRESSURE</h3>
+                <div class="big-value"><span id="lowestPressure">---</span> <small>hPa</small></div>
+            </div>
+
+            <div class="panel">
+                <h3>TEMPERATURE</h3>
+                <div class="big-value"><span id="temperature">---</span> <small>°C</small></div>
+            </div>
+
+            <div class="panel">
+                <h3>HUMIDITY</h3>
+                <div class="big-value"><span id="humidity">---</span> <small>%</small></div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-heading">
+                <h3>LIVE PRESSURE HISTORY</h3>
+                <span>SIMULATED DATA</span>
+            </div>
+            <div class="graph-scroll">
+                <canvas id="pressureGraph"></canvas>
+            </div>
+        </div>
+
+        <div class="data-grid">
+            <div class="panel">
+                <h3>LOGGING CONTROL</h3>
+                <div class="button-row">
+                    <button id="startLog" class="control-button">START LOG</button>
+                    <button id="stopLog" class="control-button danger">STOP LOG</button>
+                </div>
+                <p class="status-line">STATUS: <span id="loggingStatus">STANDBY</span></p>
+            </div>
+
+            <div class="panel">
+                <h3>PROBE STATUS</h3>
+                <p class="status-line">SYSTEM: <span id="probeStatus">SIMULATED</span></p>
+                <p class="status-line">SD CARD: <span id="sdStatus">NOT CONNECTED</span></p>
+                <p class="status-line">ERRORS: <span id="errorCount">0</span></p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- TELEMETRY -->
+    <section class="page" id="telemetry">
+
+        <div class="page-heading">
+            <h2>TELEMETRY</h2>
+            <p>DETAILED SENSOR DATA AND GRAPHING</p>
+        </div>
+
+        <div class="sub-navigation">
+            <button class="sub-button active" data-tab="pressureTab">PRESSURE</button>
+            <button class="sub-button" data-tab="environmentTab">ENVIRONMENT</button>
+            <button class="sub-button" data-tab="powerTab">POWER</button>
+        </div>
+
+        <div class="sub-page active" id="pressureTab">
+            <div class="data-grid">
+                <div class="panel">
+                    <h3>CURRENT PRESSURE</h3>
+                    <div class="big-value"><span id="detailPressure">---</span> <small>hPa</small></div>
+                </div>
+                <div class="panel">
+                    <h3>LOWEST PRESSURE</h3>
+                    <div class="big-value"><span id="detailLowest">---</span> <small>hPa</small></div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>PRESSURE HISTORY</h3>
+                <div class="graph-scroll detailed-graph">
+                    <canvas id="detailedPressureGraph"></canvas>
+                </div>
+            </div>
+        </div>
+
+        
+<div class="sub-page" id="environmentTab">
+
+    <div class="data-grid">
+
+        <div class="panel">
+            <h3>TEMPERATURE</h3>
+            <div class="big-value">
+                <span id="detailTemperature">---</span>
+                <small>°C</small>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>RELATIVE HUMIDITY</h3>
+            <div class="big-value">
+                <span id="detailHumidity">---</span>
+                <small>%</small>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="panel">
+        <h3>TEMPERATURE HISTORY</h3>
+        <div class="graph-scroll">
+            <canvas id="temperatureGraph"></canvas>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h3>HUMIDITY HISTORY</h3>
+        <div class="graph-scroll">
+            <canvas id="humidityGraph"></canvas>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h3>ENVIRONMENTAL SENSOR INFORMATION</h3>
+        <p>Temperature sensor: SHT45</p>
+        <p>Humidity sensor: SHT45</p>
+        <p>Radiation shield: NOT CONNECTED</p>
+    </div>
+
+</div>
+
+
+        <div class="sub-page" id="powerTab">
+            <div class="panel">
+                <h3>BATTERY VOLTAGE</h3>
+                <div class="big-value"><span id="detailBattery">---</span> <small>V</small></div>
+            </div>
+
+            <div class="panel">
+                <h3>POWER SYSTEM</h3>
+                <p>Battery monitoring: PENDING</p>
+                <p>Power regulation: PENDING</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- DATA & LOGGING -->
+    <section class="page" id="logging">
+
+        <div class="page-heading">
+            <h2>DATA & LOGGING</h2>
+            <p>RECORDING CONFIGURATION AND DATA MANAGEMENT</p>
+        </div>
+
+        <div class="panel">
+            <h3>RECORDING CONTROL</h3>
+            <div class="button-row">
+                <button id="startLog2" class="control-button">START LOG</button>
+                <button id="stopLog2" class="control-button danger">STOP LOG</button>
+            </div>
+            <p class="status-line">STATUS: <span id="loggingStatus2">STANDBY</span></p>
+        </div>
+
+        <div class="panel">
+            <h3>SAMPLE RATE</h3>
+            <label for="sampleRate">SENSOR READING INTERVAL</label>
+
+            <select id="sampleRate">
+                <option value="1000">1 Hz — 1 second</option>
+                <option value="500">2 Hz — 0.5 seconds</option>
+                <option value="200">5 Hz — 0.2 seconds</option>
+                <option value="100">10 Hz — 0.1 seconds</option>
+            </select>
+
+            <p class="status-line">CURRENT RATE: <span id="rateStatus">1 Hz</span></p>
+        </div>
+
+        <div class="panel">
+            <h3>DATA STORAGE</h3>
+            <p>SD card: NOT CONNECTED</p>
+            <p>Data download: NOT AVAILABLE IN SIMULATION</p>
+        </div>
+    </section>
+
+
+    <!-- PROBE HEALTH -->
+    <section class="page" id="health">
+
+        <div class="page-heading">
+            <h2>PROBE HEALTH</h2>
+            <p>SYSTEM DIAGNOSTICS AND HARDWARE STATUS</p>
+        </div>
+
+        <div class="panel">
+            <h3>SYSTEM INFORMATION</h3>
+            <p>Controller: Arduino Nano ESP32</p>
+            <p>Connection: <span id="healthConnection">SIMULATION</span></p>
+            <p>SD card: <span id="healthSD">NOT CONNECTED</span></p>
+            <p>Battery: <span id="battery">---</span> V</p>
+            <p>System errors: <span id="healthErrors">0</span></p>
+        </div>
+
+        <div class="panel">
+            <h3>ERROR LOG</h3>
+            <div id="errorLog">NO ERRORS REPORTED</div>
+        </div>
+    </section>
+
+
+    <!-- GPS -->
+    <section class="page" id="gps">
+
+        <div class="page-heading">
+            <h2>GPS SYSTEM</h2>
+            <p>LOCATION AND POSITIONING DATA</p>
+        </div>
+
+        <div class="panel">
+            <h3>GPS STATUS</h3>
+            <p>Fix: <span id="gpsFix">NOT CONNECTED</span></p>
+            <p>Latitude: <span id="latitude">---</span></p>
+            <p>Longitude: <span id="longitude">---</span></p>
+            <p>Satellites: <span id="satellites">---</span></p>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    S.T.O.R.M. MK2 CONTROL SYSTEM <span>| VERSION 1.0</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
